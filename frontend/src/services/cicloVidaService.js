@@ -30,14 +30,6 @@ export function registrarDestruccion(idObjeto, archivoUrl) {
   });
 }
 
-// PATCH /api/destrucciones/:id/firma (solo Administrador)
-export function actualizarFirmaActa(idActa, archivoUrl) {
-  return pedir(`/destrucciones/${idActa}/firma`, {
-    metodo: 'PATCH',
-    body: { archivo_url: archivoUrl || null },
-  });
-}
-
 // GET /api/historial/objetos (solo Administrador)
 export async function listarObjetosHistorial(categoria) {
   const query = categoria && categoria !== 'todas' ? `?categoria=${encodeURIComponent(categoria)}` : '';
