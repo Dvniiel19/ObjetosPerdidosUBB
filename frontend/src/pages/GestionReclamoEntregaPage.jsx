@@ -19,8 +19,13 @@ const METODOS_DISPONIBLES = [
   'Numero de serie',
 ];
 
+// Codigo de la etiqueta del objeto (BIB-12)
+function codigoObjeto(r) {
+  return r.objeto?.punto?.codigo ? `${r.objeto.punto.codigo}-${r.objeto.numero_en_punto}` : '';
+}
+
 function etiquetaReclamo(r) {
-  const desc = r.objeto?.descripcion ? ` · ${r.objeto.descripcion}` : '';
+  const desc = r.objeto?.descripcion ? ` · ${[codigoObjeto(r), r.objeto.descripcion].filter(Boolean).join(' ')}` : '';
   const estado = r.estado === 'en_revision' ? 'En revisión' : 'Aprobado';
   return `#${r.id_reclamo} · ${r.nombre_reclamante} (${r.rut_reclamante})${desc} — ${estado}`;
 }
@@ -72,6 +77,9 @@ export default function GestionReclamoEntregaPage({ idInicial = '' }) {
   }, []);
 
   const reclamoSeleccionado = reclamos.find((r) => String(r.id_reclamo) === String(idReclamo)) || null;
+  // Solo se ofrecen los metodos que acepta la categoria del objeto (el backend rechaza los demas)
+  const categoriaObjeto = reclamoSeleccionado?.objeto?.categoria;
+  const metodosCategoria = categoriaObjeto?.metodos_verificacion?.length ? categoriaObjeto.metodos_verificacion : METODOS_DISPONIBLES;
 
   function limpiarEntrega() {
     setRutCedulaValidada(false);
@@ -215,7 +223,7 @@ export default function GestionReclamoEntregaPage({ idInicial = '' }) {
           {reclamoSeleccionado && (
             <p className="ayuda">
               Estado actual: <strong>{reclamoSeleccionado.estado === 'en_revision' ? 'En revisión' : 'Aprobado'}</strong>
-              {reclamoSeleccionado.objeto?.descripcion ? ` · Objeto: ${reclamoSeleccionado.objeto.descripcion}` : ''}
+              {reclamoSeleccionado.objeto?.descripcion ? ` · Objeto: ${[codigoObjeto(reclamoSeleccionado), reclamoSeleccionado.objeto.descripcion].filter(Boolean).join(' ')}` : ''}
             </p>
           )}
         </section>
@@ -239,9 +247,11 @@ export default function GestionReclamoEntregaPage({ idInicial = '' }) {
               <section>
                 <h3>Acreditación de propiedad</h3>
                 <fieldset className="grupo-casillas">
-                  <legend>Métodos aplicados según la categoría del objeto (al menos uno)</legend>
+                  <legend>
+                    Métodos que acepta la categoría {categoriaObjeto?.nombre ? <strong>{categoriaObjeto.nombre}</strong> : 'del objeto'} (al menos uno)
+                  </legend>
                   <div className="fila-campos" style={{ gap: '0 16px' }}>
-                    {METODOS_DISPONIBLES.map((metodo) => (
+                    {metodosCategoria.map((metodo) => (
                       <label className="casilla" key={metodo}>
                         <input
                           type="checkbox"
@@ -337,9 +347,11 @@ export default function GestionReclamoEntregaPage({ idInicial = '' }) {
               <section>
                 <h3>2. Acreditación de propiedad</h3>
                 <fieldset className="grupo-casillas">
-                  <legend>Métodos aplicados según la categoría del objeto (al menos uno)</legend>
+                  <legend>
+                    Métodos que acepta la categoría {categoriaObjeto?.nombre ? <strong>{categoriaObjeto.nombre}</strong> : 'del objeto'} (al menos uno)
+                  </legend>
                   <div className="fila-campos" style={{ gap: '0 16px' }}>
-                    {METODOS_DISPONIBLES.map((metodo) => (
+                    {metodosCategoria.map((metodo) => (
                       <label className="casilla" key={metodo}>
                         <input
                           type="checkbox"

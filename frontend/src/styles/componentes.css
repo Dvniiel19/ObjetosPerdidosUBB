@@ -15,8 +15,16 @@ main.pagina-entregas {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: 24px;
+  flex: 1;
+  padding: 28px clamp(16px, 3vw, 48px) 40px;
   box-sizing: border-box;
+  background: #f3f6fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  main.pagina-entregas {
+    background: #101116;
+  }
 }
 
 /* Sin bordes/márgenes del contenedor raíz en la página de entregas */

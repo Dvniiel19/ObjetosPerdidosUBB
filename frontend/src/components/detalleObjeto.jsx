@@ -11,6 +11,8 @@ function horaParaMostrar(valor) {
 // No existe un reclamo en línea: solo se muestran las instrucciones de retiro presencial.
 export default function DetalleObjeto({ objeto, onVolver }) {
   const metodos = objeto.categoria?.metodos_verificacion ?? [];
+  // Codigo de la etiqueta (BIB-12): es lo que el encargado busca al registrar la entrega
+  const codigo = objeto.punto?.codigo && objeto.numero_en_punto ? `${objeto.punto.codigo}-${objeto.numero_en_punto}` : '';
   const fotos = objeto.fotografias ?? [];
 
   return (
@@ -50,7 +52,7 @@ export default function DetalleObjeto({ objeto, onVolver }) {
           )}
 
           <div>
-            <small>Objeto #{objeto.id_objeto} · {objeto.categoria?.nombre}</small>
+            <small>{codigo ? `Código ${codigo}` : `Objeto #${objeto.id_objeto}`} · {objeto.categoria?.nombre}</small>
             <h1>{objeto.descripcion}</h1>
           </div>
 
@@ -95,7 +97,8 @@ export default function DetalleObjeto({ objeto, onVolver }) {
             </li>
             <li>
               Ve a <strong>{objeto.punto?.nombre ?? 'el punto de acopio'}</strong>
-              {objeto.punto?.ubicacion && ` (${objeto.punto.ubicacion})`}.
+              {objeto.punto?.ubicacion && ` (${objeto.punto.ubicacion})`}
+              {codigo ? <> y muestra el código <strong className="codigo-objeto">{codigo}</strong>.</> : '.'}
             </li>
           </ol>
           <div className="aviso alerta" role="note">
