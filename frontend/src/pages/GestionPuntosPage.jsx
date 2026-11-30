@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { obtenerTodosLosPuntos, listarEncargados, crearPunto, desactivarPunto } from '../services/puntoService.js';
 import GestionEncargados from '../components/GestionEncargados.jsx';
+import ElegirUbicacion from '../components/ElegirUbicacion.jsx';
 import { coincideEncargado } from '../utils/busqueda.js';
 import {
     pagina, cabecera, textoCabecera, columnas, tarjetaTablaPrincipal, tarjetaLateral, tabla, cabezaTabla, cuerpoTabla, th, thDerecha, fila, td, tdCorta, tdDerecha,
@@ -12,21 +13,13 @@ import '../styles/gestion.css'; // no la usa esta pantalla, pero si otras de la 
 const chipEncargado = 'inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-[14px] text-(--text-h) bg-[rgba(1,72,152,0.08)] border border-(--azul-institucional) dark:border-[#8db6ff]';
 const opcionEncargado = 'flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 w-full py-2 px-3 text-left text-[15px] bg-(--bg) text-(--text-h) border border-(--border) hover:border-(--azul-institucional)';
 
-// Lee "-36.8216, -73.0117" (como las copia Google Maps); vacio = sin mapa, null = mal escrito
-function leerCoordenadas(texto) {
-    if (!texto.trim()) return {};
-    const partes = texto.split(',').map((parte) => Number(parte.trim()));
-    if (partes.length !== 2 || partes.some(Number.isNaN)) return null;
-    return { latitud: partes[0], longitud: partes[1] };
-}
-
 export default function GestionPuntosPage(){
     const [puntos, setPuntos] = useState([]);
     const [encargados, setEncargados] = useState([]);
     const [nombre, setNombre] = useState('');
     const [codigo, setCodigo] = useState('');
     const [ubicacion, setUbicacion] = useState('');
-    const [coordenadas, setCoordenadas] = useState('');
+    const [marca, setMarca] = useState(null);
     const [seleccionados, setSeleccionados] = useState([]);
     // id del punto que se esta por desactivar (pide confirmacion antes)
     const [porConfirmar, setPorConfirmar] = useState(null);
@@ -80,19 +73,18 @@ export default function GestionPuntosPage(){
             setAvisoFormulario({ tipo: 'error', texto: 'Debes seleccionar al menos un encargado para crear el punto.' });
             return;
         }
-        const ubicacionMapa = leerCoordenadas(coordenadas);
-        if(!ubicacionMapa){
-            setAvisoFormulario({ tipo: 'error', texto: 'Escribe las coordenadas así: -36.8216, -73.0117' });
+        if(!marca){
+            setAvisoFormulario({ tipo: 'error', texto: 'Marca en el mapa dónde queda el punto.' });
             return;
         }
         setCargando(true);
         try{
-            await crearPunto({nombre, codigo, ubicacion, ...ubicacionMapa, encargados: seleccionados});
+            await crearPunto({nombre, codigo, ubicacion, ...marca, encargados: seleccionados});
             setAvisoFormulario({ tipo: 'exito', texto: 'Punto creado exitosamente.' });
             setNombre('');
             setCodigo('');
             setUbicacion('');
-            setCoordenadas('');
+            setMarca(null);
             setSeleccionados([]);
             await cargar();
         } catch (err){
@@ -289,15 +281,14 @@ export default function GestionPuntosPage(){
                   required
                 />
               </label>
-              <label>
-                Coordenadas (opcional)
-                <input
-                  value={coordenadas}
-                  onChange={(e) => setCoordenadas(e.target.value)}
-                  placeholder="-36.8216, -73.0117"
+              <div className="grid gap-1.5">
+                <span>Ubicación en el mapa</span>
+                <ElegirUbicacion
+                  valor={marca}
+                  onCambiar={setMarca}
+                  otros={puntos.filter((p) => p.habilitado && p.latitud != null)}
                 />
-                <span className={ayuda}>En Google Maps haz clic derecho sobre el lugar y copia las coordenadas. Con ellas el punto aparece en el mapa para externos.</span>
-              </label>
+              </div>
               <fieldset className="grid gap-2.5 py-2.5 px-3.5 border border-(--border) rounded-[8px]">
                 <legend>Encargados (al menos uno)</legend>
                 {seleccionados.length > 0 && (

@@ -8,6 +8,8 @@
 @source "./clases.js";
 @source "../components/MarcoAcceso.jsx";
 @source "../components/MapaPuntos.jsx";
+@source "../components/iconosMapa.js";
+@source "../components/ElegirUbicacion.jsx";
 @source "../components/GestionEncargados.jsx";
 @source "../components/Paginacion.jsx";
 @source "../pages/LoginPage.jsx";
