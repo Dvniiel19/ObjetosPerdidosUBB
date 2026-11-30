@@ -30,6 +30,13 @@ export function registrarDestruccion(idObjeto, archivoUrl) {
   });
 }
 
+// GET /api/historial/objetos (solo Administrador)
+export async function listarObjetosHistorial(categoria) {
+  const query = categoria && categoria !== 'todas' ? `?categoria=${encodeURIComponent(categoria)}` : '';
+  const respuesta = await pedir(`/historial/objetos${query}`);
+  return respuesta.datos;
+}
+
 // GET /api/historial/objetos/:id (solo Administrador)
 export async function obtenerHistorialObjeto(idObjeto) {
   const respuesta = await pedir(`/historial/objetos/${idObjeto}`);

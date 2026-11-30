@@ -105,3 +105,23 @@ export async function obtenerHistorialObjeto(idObjeto) {
     linea_de_tiempo: lineaDeTiempo,
   };
 }
+
+// Lista todos los objetos del sistema para poder explorar su historial
+export async function listarObjetosHistorial(categoria) {
+  const where = {};
+  if (categoria && categoria !== 'todas') {
+    where.categoria = { nombre: categoria };
+  }
+  return prisma.objeto.findMany({
+    where,
+    select: {
+      id_objeto: true,
+      descripcion: true,
+      estado: true,
+      registrado_en: true,
+      categoria: { select: { nombre: true } },
+      punto: { select: { nombre: true } },
+    },
+    orderBy: { id_objeto: 'desc' },
+  });
+}
