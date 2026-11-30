@@ -39,7 +39,7 @@ export default function AlertasRetencionPage({ usuario, irA }) {
           <Icono nombre="alerta" tamano={20} />
           <span>
             <strong>{alertas.length === 1 ? '1 objeto recibió' : `${alertas.length} objetos recibieron`}</strong>{' '}
-            aviso de retención. El aviso llega al Encargado del punto y al Administrador.
+            aviso de retención.
           </span>
         </div>
       )}
