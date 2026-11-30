@@ -88,7 +88,7 @@ export default function DestruccionPage({ usuario, irA }) {
       const respuesta = await registrarDestruccion(elegido.id_objeto, archivoUrl.trim());
       const nuevaActa = respuesta.datos.acta;
       setMensaje(
-        `Objeto #${elegido.id_objeto} dado de baja. Acta N° ${nuevaActa.numero_acta}: `
+        `«${elegido.descripcion}» dado de baja. Acta N° ${nuevaActa.numero_acta}: `
         + 'se abrió para imprimirla o guardarla como PDF, y puedes descargarla de nuevo cuando quieras.',
       );
       setElegido(null);
