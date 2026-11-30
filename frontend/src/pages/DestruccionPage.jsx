@@ -6,6 +6,7 @@ import {
   listarCandidatosDestruccion,
   listarActasDestruccion,
   registrarDestruccion,
+  actualizarFirmaActa,
 } from '../services/cicloVidaService.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
 
@@ -28,6 +29,10 @@ export default function DestruccionPage({ usuario, irA }) {
   const [actaImprimir, setActaImprimir] = useState(null);
   // Acta que se está visualizando en pantalla en la modal
   const [actaVisualizar, setActaVisualizar] = useState(null);
+  // Acta a la que se le está editando la firma electrónica
+  const [actaEditarFirma, setActaEditarFirma] = useState(null);
+  const [urlFirmaEditar, setUrlFirmaEditar] = useState('');
+  const [guardandoFirma, setGuardandoFirma] = useState(false);
   const [categoriaFiltro, setCategoriaFiltro] = useState('todas');
 
   useEffect(() => {
@@ -88,7 +93,7 @@ export default function DestruccionPage({ usuario, irA }) {
       const respuesta = await registrarDestruccion(elegido.id_objeto, archivoUrl.trim());
       const nuevaActa = respuesta.datos.acta;
       setMensaje(
-        `Objeto #${elegido.id_objeto} dado de baja. Acta N° ${nuevaActa.numero_acta}: `
+        `«${elegido.descripcion}» dado de baja. Acta N° ${nuevaActa.numero_acta}: `
         + 'se abrió para imprimirla o guardarla como PDF, y puedes descargarla de nuevo cuando quieras.',
       );
       setElegido(null);
@@ -101,6 +106,25 @@ export default function DestruccionPage({ usuario, irA }) {
       setError(err.detalles?.length ? err.detalles.map((d) => d.mensaje).join('. ') : err.message);
     } finally {
       setEnviando(false);
+    }
+  }
+
+  async function guardarFirmaElectronica(evento) {
+    evento.preventDefault();
+    setGuardandoFirma(true);
+    setError('');
+    try {
+      const resp = await actualizarFirmaActa(actaEditarFirma.id_acta, urlFirmaEditar.trim());
+      const actaActualizada = resp.datos;
+      setActas((prev) =>
+        prev.map((a) => (a.id_acta === actaActualizada.id_acta ? actaActualizada : a)),
+      );
+      setMensaje(`Firma electrónica del Acta N° ${actaActualizada.numero_acta} actualizada con éxito.`);
+      setActaEditarFirma(null);
+    } catch (err) {
+      setError(err.message || 'Error al actualizar la firma electrónica');
+    } finally {
+      setGuardandoFirma(false);
     }
   }
 
@@ -248,6 +272,18 @@ export default function DestruccionPage({ usuario, irA }) {
                         >
                           <Icono nombre="info" />
                           Visualizar archivo
+                        </button>
+                        <button
+                          type="button"
+                          className="boton-secundario"
+                          onClick={() => {
+                            setActaEditarFirma(acta);
+                            setUrlFirmaEditar(acta.archivo_url ?? '');
+                          }}
+                          title="Añadir o editar firma electrónica del acta"
+                        >
+                          <Icono nombre="documento" />
+                          {acta.archivo_url ? 'Editar firma' : 'Añadir firma'}
                         </button>
                         {acta.archivo_url && (
                           <a
@@ -410,6 +446,82 @@ export default function DestruccionPage({ usuario, irA }) {
                 Descargar / Imprimir PDF
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal para editar firma electrónica */}
+      {actaEditarFirma && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.65)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '10px',
+              maxWidth: '520px',
+              width: '100%',
+              padding: '24px',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', color: '#222' }}>
+              Firma electrónica del Acta N° {actaEditarFirma.numero_acta}
+            </h3>
+            <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>
+              Ingresa o actualiza el enlace al documento firmado digitalmente (Drive, nube institucional o certificado de firma).
+            </p>
+
+            <form onSubmit={guardarFirmaElectronica}>
+              <label style={{ display: 'block', fontWeight: 'bold', fontSize: '14px', marginBottom: '6px' }}>
+                Enlace a la copia firmada / firma electrónica:
+              </label>
+              <input
+                type="url"
+                value={urlFirmaEditar}
+                onChange={(e) => setUrlFirmaEditar(e.target.value)}
+                placeholder="https://…/acta-firmada.pdf"
+                pattern="https?://.+"
+                required
+                style={{
+                  width: '100%',
+                  padding: '8px 10px',
+                  borderRadius: '6px',
+                  border: '1px solid var(--border)',
+                  marginBottom: '16px',
+                  boxSizing: 'border-box',
+                }}
+              />
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+                <button
+                  type="button"
+                  className="boton-secundario"
+                  disabled={guardandoFirma}
+                  onClick={() => setActaEditarFirma(null)}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="boton-primario"
+                  disabled={guardandoFirma}
+                >
+                  {guardandoFirma ? 'Guardando…' : 'Guardar firma'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
