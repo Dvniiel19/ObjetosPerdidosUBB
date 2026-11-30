@@ -8,6 +8,7 @@
 import prismaPkg from '../src/generated/prisma/index.js';
 import { seedBase } from './seeds/base.js';
 import { seedObjetos } from './seeds/objetos.js';
+import { seedCicloVida } from './seeds/cicloVida.js';
 
 const { PrismaClient } = prismaPkg;
 const prisma = new PrismaClient();
@@ -38,10 +39,11 @@ async function main() {
   // 1. Datos base que usan todas las areas
   const base = await seedBase(prisma);
 
-  // 2. Objetos en custodia
-  await seedObjetos(prisma, base);
+  // 2. Objetos de todos los puntos y estados
+  const objetos = await seedObjetos(prisma, base);
 
-  // 3. Aqui van los seeds de las demas areas (reportes, reclamos, etc.)
+  // 3. Reclamos, correcciones, actas y bitacora
+  await seedCicloVida(prisma, base, objetos);
 
   console.log('Seed completado.');
 }

@@ -4,7 +4,6 @@ import {
     listarCandidatos,
     consultarElegibilidad,
     listarActas,
-    actualizarFirma,
 } from '../controllers/destruccionController.js';
 import { autenticar, permitirRoles } from '../middlewares/authMiddleware.js';
 import { validar } from '../middlewares/validar.js';
@@ -27,8 +26,5 @@ router.get('/', listarActas);
 
 // POST /api/destrucciones (dar de baja un objeto)
 router.post('/', validar(crearDestruccionSchema), crearDestruccion);
-
-// PATCH /api/destrucciones/:id/firma (actualizar firma electrónica / respaldo)
-router.patch('/:id/firma', actualizarFirma);
 
 export default router;
