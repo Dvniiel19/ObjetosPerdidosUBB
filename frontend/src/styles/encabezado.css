@@ -164,6 +164,10 @@
     text-overflow: ellipsis;
   }
 
+  .encabezado:not(:has(.encabezado-rol)) .encabezado-nombre {
+    grid-column: 1 / -1;
+  }
+
   .encabezado-salir {
     grid-area: salir;
     align-self: center;

@@ -1,4 +1,5 @@
 import Icono from './Icono.jsx';
+import MapaPuntos from './MapaPuntos.jsx';
 import { urlArchivo } from '../services/api.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
 
@@ -14,6 +15,7 @@ export default function DetalleObjeto({ objeto, onVolver }) {
   // Codigo de la etiqueta (BIB-12): es lo que el encargado busca al registrar la entrega
   const codigo = objeto.punto?.codigo && objeto.numero_en_punto ? `${objeto.punto.codigo}-${objeto.numero_en_punto}` : '';
   const fotos = objeto.fotografias ?? [];
+  const punto = objeto.punto?.latitud != null && objeto.punto?.longitud != null ? objeto.punto : null;
 
   return (
     <>
@@ -101,6 +103,20 @@ export default function DetalleObjeto({ objeto, onVolver }) {
               {codigo ? <> y muestra el código <strong className="codigo-objeto">{codigo}</strong>.</> : '.'}
             </li>
           </ol>
+          {punto && (
+            <div className="retiro-mapa">
+              <MapaPuntos puntos={[punto]} elegido={punto} compacto />
+              <a
+                className="boton-como-llegar"
+                href={`https://www.google.com/maps/dir/?api=1&destination=${punto.latitud},${punto.longitud}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icono nombre="lugar" />
+                Cómo llegar a {punto.nombre}
+              </a>
+            </div>
+          )}
           <div className="aviso alerta" role="note">
             <Icono nombre="info" />
             <span>La entrega final queda a criterio del personal a cargo del punto de acopio.</span>
