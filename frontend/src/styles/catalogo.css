@@ -352,6 +352,29 @@ main:has(.buscador) .objeto button:focus-visible {
   color: var(--text);
 }
 
+.retiro-mapa {
+  display: grid;
+  gap: 10px;
+}
+
+.boton-como-llegar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--azul-institucional);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton-como-llegar:hover {
+  background: #003a7a;
+  color: #ffffff;
+}
+
 .retiro .aviso {
   display: flex;
   align-items: flex-start;
