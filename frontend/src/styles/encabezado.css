@@ -116,15 +116,84 @@
   color: var(--encabezado-azul);
 }
 
-/* Pantallas angostas: el menú pasa a una fila de botones más bajos */
-@media (max-width: 720px) {
+/* Celular: marca y cerrar sesion arriba, rol y nombre abajo, y el menu en una sola fila que se desliza */
+@media (max-width: 900px) {
   .encabezado {
-    padding: 8px 16px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "marca marca salir"
+      "rol nombre nombre"
+      "menu menu menu";
+    gap: 6px 10px;
+    padding: 10px 16px 0;
+    min-height: 0;
+  }
+
+  .encabezado:not(:has(.encabezado-menu button)) {
+    padding-bottom: 12px;
+  }
+
+  .encabezado-marca {
+    grid-area: marca;
+    gap: 8px;
+    font-size: 17px;
+  }
+
+  .encabezado-marca .logo-ubb {
+    height: 32px;
+  }
+
+  .encabezado-sesion {
+    display: contents;
+  }
+
+  .encabezado-rol {
+    grid-area: rol;
+    align-self: center;
+  }
+
+  .encabezado-nombre {
+    grid-area: nombre;
+    align-self: center;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    color: var(--text);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .encabezado-salir {
+    grid-area: salir;
+    align-self: center;
+    font-size: 14px;
+  }
+
+  .encabezado-menu {
+    grid-area: menu;
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 2px -16px 0;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .encabezado-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .encabezado-menu:empty {
+    display: none;
   }
 
   .encabezado-menu button {
-    min-height: 44px;
-    border-bottom-width: 0;
-    border-radius: 8px;
+    flex: none;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 15px;
+    white-space: nowrap;
   }
 }

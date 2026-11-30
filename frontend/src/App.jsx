@@ -92,7 +92,7 @@ export default function App() {
       <Encabezado
         usuario={usuario}
         vistas={vistasPermitidas}
-        vistaActual={vista}
+        vistaActual={vista === 'corregir' ? 'inventario' : vista}
         onCambiarVista={irA}
         onSalir={salir}
       />
