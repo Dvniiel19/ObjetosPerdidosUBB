@@ -25,6 +25,8 @@ export default function DestruccionPage({ usuario, irA }) {
   const [mensaje, setMensaje] = useState('');
   // Acta que se está imprimiendo (o guardando como PDF) en este momento
   const [actaImprimir, setActaImprimir] = useState(null);
+  // Acta que se está visualizando en pantalla en la modal
+  const [actaVisualizar, setActaVisualizar] = useState(null);
   const [categoriaFiltro, setCategoriaFiltro] = useState('todas');
 
   useEffect(() => {
@@ -233,27 +235,26 @@ export default function DestruccionPage({ usuario, irA }) {
                           <Icono nombre="documento" />
                           Descargar acta
                         </button>
-                        {acta.archivo_url ? (
+                        <button
+                          type="button"
+                          className="boton-secundario"
+                          onClick={() => setActaVisualizar(acta)}
+                          title="Ver documento en pantalla"
+                        >
+                          <Icono nombre="info" />
+                          Visualizar archivo
+                        </button>
+                        {acta.archivo_url && (
                           <a
                             href={acta.archivo_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="boton-secundario"
-                            style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                            className="boton-enlace"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '13px' }}
                           >
                             <Icono nombre="buscar" />
-                            Visualizar archivo
+                            Copia firmada
                           </a>
-                        ) : (
-                          <button
-                            type="button"
-                            className="boton-secundario"
-                            onClick={() => setActaImprimir(acta)}
-                            title="Ver vista previa del acta"
-                          >
-                            <Icono nombre="info" />
-                            Visualizar archivo
-                          </button>
                         )}
                       </td>
                     </tr>
@@ -319,6 +320,94 @@ export default function DestruccionPage({ usuario, irA }) {
           )}
         </form>
       </div>
+
+      {/* Modal para visualizar el archivo / acta en pantalla sin mandarlo a imprimir */}
+      {actaVisualizar && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.65)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '10px',
+              maxWidth: '800px',
+              width: '100%',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              padding: '24px',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginBottom: '16px',
+                borderBottom: '1px solid #ddd',
+                paddingBottom: '12px',
+              }}
+            >
+              <h3 style={{ margin: 0, color: '#222' }}>
+                Vista previa: Acta N° {actaVisualizar.numero_acta}
+              </h3>
+              <button
+                type="button"
+                className="boton-secundario"
+                onClick={() => setActaVisualizar(null)}
+              >
+                ✕ Cerrar
+              </button>
+            </div>
+
+            <div style={{ border: '1px solid #eee', padding: '16px', borderRadius: '8px', background: '#fafafa' }}>
+              <ActaDestruccion acta={actaVisualizar} />
+            </div>
+
+            <div
+              style={{
+                marginTop: '20px',
+                display: 'flex',
+                justifyContent: 'flex-end',
+                gap: '10px',
+                borderTop: '1px solid #ddd',
+                paddingTop: '14px',
+              }}
+            >
+              <button
+                type="button"
+                className="boton-secundario"
+                onClick={() => setActaVisualizar(null)}
+              >
+                Cerrar
+              </button>
+              <button
+                type="button"
+                className="boton-primario"
+                onClick={() => {
+                  const acta = actaVisualizar;
+                  setActaVisualizar(null);
+                  setActaImprimir(acta);
+                }}
+              >
+                <Icono nombre="documento" />
+                Descargar / Imprimir PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* El acta se dibuja directo en <body>, fuera de la app, para que al imprimir
           sea lo único en la hoja (ver cicloVida.css). En pantalla no se ve. */}
