@@ -298,19 +298,21 @@ export default function CatalogoPage() {
       </div>
 
       <div className="chips" role="group" aria-label="Filtrar por categoría">
-        <button type="button" aria-pressed={filtros.categoria === ''} onClick={() => elegirCategoria('')}>
-          Todos
-        </button>
-        {categorias.map((categoria) => (
-          <button
-            key={categoria.id_categoria}
-            type="button"
-            aria-pressed={String(filtros.categoria) === String(categoria.id_categoria)}
-            onClick={() => elegirCategoria(String(categoria.id_categoria))}
-          >
-            {categoria.nombre}
+        <div className="chips-categorias">
+          <button type="button" aria-pressed={filtros.categoria === ''} onClick={() => elegirCategoria('')}>
+            Todos
           </button>
-        ))}
+          {categorias.map((categoria) => (
+            <button
+              key={categoria.id_categoria}
+              type="button"
+              aria-pressed={String(filtros.categoria) === String(categoria.id_categoria)}
+              onClick={() => elegirCategoria(String(categoria.id_categoria))}
+            >
+              {categoria.nombre}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           className="separado"

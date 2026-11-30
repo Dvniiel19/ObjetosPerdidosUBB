@@ -10,13 +10,19 @@ export const tarjetaLateral = `${baseTarjeta} gap-4 p-5.5 flex-[1_1_420px]`;
 export const tarjetaTabla = `${baseTarjeta} gap-4 p-0 overflow-x-auto`;
 export const tarjetaTablaPrincipal = `${baseTarjeta} gap-5 p-0 overflow-x-auto flex-[999_1_520px]`;
 
-export const tabla = 'w-full border-collapse text-[15px]';
+export const tabla = 'w-full border-collapse text-[15px] max-sm:block';
+export const cabezaTabla = 'max-sm:hidden';
+export const cuerpoTabla = 'max-sm:block';
 const baseTh = 'py-3 px-4 text-[13px] font-semibold uppercase tracking-[0.04em] text-(--text) border-b border-(--border)';
 export const th = `${baseTh} text-left`;
 export const thDerecha = `${baseTh} text-right`;
-export const fila = 'last:*:border-b-0';
-export const td = 'py-3.5 px-4 align-top text-(--text-h) border-b border-(--border)';
-export const tdDerecha = `${td} text-right whitespace-nowrap`;
+// En el celular cada fila es una tarjeta; data-etiqueta es el titulo de la celda
+export const fila = 'last:*:border-b-0 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-3 max-sm:p-4 max-sm:border-b max-sm:border-(--border) max-sm:last:border-b-0';
+const etiquetaCelda = 'max-sm:before:block max-sm:before:mb-0.5 max-sm:before:text-[12px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-[0.04em] max-sm:before:text-(--text) max-sm:before:content-[attr(data-etiqueta)]';
+const baseTd = `py-3.5 px-4 align-top text-(--text-h) border-b border-(--border) max-sm:block max-sm:min-w-0 max-sm:p-0 max-sm:border-0 ${etiquetaCelda}`;
+export const td = `${baseTd} max-sm:col-span-2`;
+export const tdCorta = `${baseTd} max-sm:col-span-1`;
+export const tdDerecha = `${baseTd} max-sm:col-span-2 text-right whitespace-nowrap max-sm:text-left max-sm:whitespace-normal`;
 export const nota = 'block text-(--text)';
 export const notaAcciones = 'block mt-1.5 whitespace-normal text-(--text)';
 export const vacio = 'p-6 text-center text-(--text)';

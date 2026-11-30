@@ -103,8 +103,9 @@ export async function obtenerDetalleObjeto(idObjeto) {
       hallado_en: true,
       lugar_hallazgo: true,
       registrado_en: true,
+      numero_en_punto: true,
       categoria: { select: { id_categoria: true, nombre: true, metodos_verificacion: true } },
-      punto: { select: { id_punto: true, nombre: true, ubicacion: true } },
+      punto: { select: { id_punto: true, nombre: true, ubicacion: true, codigo: true } },
       fotografias: SELECT_FOTOGRAFIAS,
     },
   });

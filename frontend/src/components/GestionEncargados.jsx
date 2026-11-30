@@ -4,12 +4,13 @@ import { formatearRut } from '../services/authService.js';
 import { coincideEncargado } from '../utils/busqueda.js';
 import Paginacion from './Paginacion.jsx';
 import {
-    tarjeta, tarjetaTabla, tabla, th, thDerecha, fila, td, tdDerecha, nota, notaAcciones, vacio, ayuda, avisoExito,
+    tarjeta, tarjetaTabla, tabla, cabezaTabla, cuerpoTabla, th, thDerecha, fila, td, tdCorta, tdDerecha, nota, notaAcciones, vacio, ayuda, avisoExito,
     botonFila, botonPrincipal, botonPeligro, botonPeligroRelleno,
 } from '../styles/clases.js';
 
 const POR_PAGINA = 10;
 const celda = td.replace('align-top', 'align-middle');
+const celdaCorta = tdCorta.replace('align-top', 'align-middle');
 const celdaDerecha = tdDerecha.replace('align-top', 'align-middle');
 
 export default function GestionEncargados({ encargados, puntos, onCambio }){
@@ -238,7 +239,7 @@ export default function GestionEncargados({ encargados, puntos, onCambio }){
 
       <section className={tarjetaTabla} aria-label="Encargados">
         <table className={tabla}>
-          <thead>
+          <thead className={cabezaTabla}>
             <tr>
               <th className={th}>Encargado</th>
               <th className={th}>RUT</th>
@@ -246,7 +247,7 @@ export default function GestionEncargados({ encargados, puntos, onCambio }){
               <th className={thDerecha}>Acciones</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className={cuerpoTabla}>
             {visibles.map((enc) => {
               const unico = esUnico(enc);
               const actual = enc.punto?.id_punto ?? '';
@@ -258,11 +259,11 @@ export default function GestionEncargados({ encargados, puntos, onCambio }){
                     <div className="font-semibold">{enc.nombres} {enc.apellidos}</div>
                     <small className={nota}>{usuarioCorreo}@<wbr />{dominioCorreo}</small>
                   </td>
-                  <td className={`${celda} whitespace-nowrap`}>{formatearRut(enc.rut)}</td>
-                  <td className={celda}>
+                  <td className={`${celdaCorta} whitespace-nowrap`} data-etiqueta="RUT">{formatearRut(enc.rut)}</td>
+                  <td className={celda} data-etiqueta="Punto">
                     <div className="flex flex-wrap items-center gap-2">
                       <select
-                        className="w-auto min-w-[180px]"
+                        className="w-auto min-w-[180px] max-sm:flex-1"
                         aria-label={`Punto de ${enc.nombres} ${enc.apellidos}`}
                         value={destino}
                         disabled={cargando || unico}

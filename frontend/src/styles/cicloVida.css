@@ -380,6 +380,57 @@ main.ciclo-vida {
   white-space: nowrap;
 }
 
+/* Celular: cada fila de una tabla se muestra como tarjeta; data-etiqueta es el titulo de la celda */
+@media (max-width: 640px) {
+  .ciclo-vida .tabla-min,
+  .ciclo-vida .tabla-min tbody {
+    display: block;
+  }
+
+  .ciclo-vida .tabla-min thead {
+    display: none;
+  }
+
+  .ciclo-vida .tabla-min tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ciclo-vida .tabla-min tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .ciclo-vida .tabla-min td {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .ciclo-vida .tabla-min td.corta {
+    grid-column: auto;
+  }
+
+  .ciclo-vida .tabla-min td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .ciclo-vida .tabla-min .celda-acciones {
+    text-align: left;
+    white-space: normal;
+  }
+}
+
 /* ---------- Objetos por vencer ---------- */
 
 /* componentes.css quita el margen a los avisos; aquí se separan de la tabla */
