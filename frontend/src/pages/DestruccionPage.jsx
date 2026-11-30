@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Icono from '../components/Icono.jsx';
 import ActaDestruccion from '../components/ActaDestruccion.jsx';
@@ -18,6 +18,7 @@ export default function DestruccionPage({ usuario, irA }) {
   const [candidatos, setCandidatos] = useState(null);
   const [actas, setActas] = useState([]);
   const [elegido, setElegido] = useState(null);
+  const formulario = useRef(null);
   const [archivoUrl, setArchivoUrl] = useState('');
   const [confirmado, setConfirmado] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -58,6 +59,10 @@ export default function DestruccionPage({ usuario, irA }) {
     setConfirmado(false);
     setError('');
     setMensaje('');
+    // En pantallas angostas el formulario queda debajo de las tablas
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      setTimeout(() => formulario.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
   }
 
   async function darDeBaja(evento) {
@@ -125,9 +130,9 @@ export default function DestruccionPage({ usuario, irA }) {
                         <br />
                         <small>{candidato.categoria}</small>
                       </td>
-                      <td>{candidato.punto_acopio}</td>
-                      <td>{fechaParaMostrar(candidato.registrado_en)}</td>
-                      <td>
+                      <td className="corta" data-etiqueta="Punto">{candidato.punto_acopio}</td>
+                      <td className="corta" data-etiqueta="Registrado">{fechaParaMostrar(candidato.registrado_en)}</td>
+                      <td data-etiqueta="Elegibilidad">
                         {candidato.elegible
                           ? <span className="pastilla verde">Elegible</span>
                           : (
@@ -183,15 +188,15 @@ export default function DestruccionPage({ usuario, irA }) {
                   {actas.map((acta) => (
                     <tr key={acta.id_acta}>
                       <td className="celda-principal">{acta.numero_acta}</td>
-                      <td>
+                      <td data-etiqueta="Objeto">
                         {acta.objetos.map((objeto) => (
                           <div key={objeto.id_objeto}>
                             <span className="numero">#{objeto.id_objeto}</span> · {objeto.descripcion}
                           </div>
                         ))}
                       </td>
-                      <td>{fechaParaMostrar(acta.ejecutada_en)}</td>
-                      <td>{acta.firmante.nombres} {acta.firmante.apellidos}</td>
+                      <td className="corta" data-etiqueta="Fecha">{fechaParaMostrar(acta.ejecutada_en)}</td>
+                      <td className="corta" data-etiqueta="Responsable">{acta.firmante.nombres} {acta.firmante.apellidos}</td>
                       <td className="celda-acciones">
                         <button type="button" className="boton-secundario" onClick={() => setActaImprimir(acta)}>
                           <Icono nombre="documento" />
@@ -212,7 +217,7 @@ export default function DestruccionPage({ usuario, irA }) {
           </section>
         </div>
 
-        <form className="tarjeta lateral" onSubmit={darDeBaja}>
+        <form className="tarjeta lateral" onSubmit={darDeBaja} ref={formulario}>
           <h2>Registrar destrucción</h2>
           {!elegido && (
             <p className="ayuda">Selecciona un objeto elegible de la lista para registrar su baja.</p>
