@@ -52,7 +52,7 @@ export default function Encabezado({ usuario, vistas, vistaActual, onCambiarVist
       </nav>
 
       <div className="encabezado-sesion">
-        <span className={`encabezado-rol ${usuario.rol}`}>{usuario.rol}</span>
+        {usuario.rol !== 'usuario' && <span className={`encabezado-rol ${usuario.rol}`}>{usuario.rol}</span>}
         <span className="encabezado-nombre">
           {usuario.nombres} {usuario.apellidos}
           {idPunto && ` · ${nombrePunto || `Punto ${idPunto}`}`}
