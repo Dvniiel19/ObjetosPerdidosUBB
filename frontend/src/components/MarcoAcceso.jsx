@@ -6,7 +6,7 @@ export default function MarcoAcceso({ children, ancho = 'max-w-[430px]' }) {
         aria-hidden="true"
         className="absolute -right-[18%] top-[55%] -translate-y-1/2 h-[75%] aspect-[1248/822] bg-[url('/logo-ubb-escudo.png')] bg-center bg-no-repeat bg-contain opacity-10 -z-1 pointer-events-none max-[900px]:-right-[25%] max-[900px]:opacity-[0.04]"
       />
-      <div className={`m-auto w-full ${ancho} box-border pt-9 px-8 pb-6 border border-[rgba(255,255,255,0.28)] rounded-[16px] bg-[rgba(16,38,82,0.55)] backdrop-blur-[14px] shadow-[0_20px_50px_rgba(0,0,0,0.45)] text-left`}>
+      <div className={`m-auto w-full ${ancho} box-border pt-8 px-5 pb-6 sm:pt-9 sm:px-8 border border-[rgba(255,255,255,0.28)] rounded-[16px] bg-[rgba(16,38,82,0.55)] backdrop-blur-[14px] shadow-[0_20px_50px_rgba(0,0,0,0.45)] text-left`}>
         <div className="flex justify-center">
           <img className="h-21 w-auto" src="/logo-ubb-blanco.svg" alt="Universidad del Bío-Bío" />
         </div>

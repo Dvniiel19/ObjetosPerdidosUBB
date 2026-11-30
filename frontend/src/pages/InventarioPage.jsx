@@ -4,7 +4,7 @@ import { listarInventario } from '../services/inventarioService.js';
 import { urlArchivo } from '../services/api.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
 import {
-  pagina, cabecera, textoCabecera, tarjetaTabla, tabla, th, thDerecha, fila, td, tdDerecha, nota, vacio, botonSecundario,
+  pagina, cabecera, textoCabecera, tarjetaTabla, tabla, cabezaTabla, cuerpoTabla, th, thDerecha, fila, td, tdCorta, tdDerecha, nota, vacio, botonFila,
   pastillaVerde, pastillaAmbar, pastillaAzul, pastillaRoja,
 } from '../styles/clases.js';
 import '../styles/tailwind.css';
@@ -124,9 +124,9 @@ export default function InventarioPage({ onIrA }) {
 
       <section className={tarjetaTabla} aria-label="Objetos del punto">
         <table className={tabla}>
-          <thead>
+          <thead className={cabezaTabla}>
             <tr>
-              <th className={th}>N°Etiqueta</th>
+              <th className={th}>N° etiqueta</th>
               <th className={th}>Objeto</th>
               <th className={th}>Categoría</th>
               <th className={th}>Ingreso</th>
@@ -134,13 +134,13 @@ export default function InventarioPage({ onIrA }) {
               <th className={thDerecha}>Acciones</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className={cuerpoTabla}>
             {objetos.map((objeto) => {
               const foto = objeto.fotografias[0];
               const datosEstado = ESTADOS[objeto.estado];
               return (
                 <tr key={objeto.id_objeto} className={fila}>
-                  <td className={`${td} font-(family-name:--mono) font-bold whitespace-nowrap`}>{codigoDe(objeto)}</td>
+                  <td className={`${tdCorta} font-(family-name:--mono) font-bold whitespace-nowrap max-sm:self-center`}>{codigoDe(objeto)}</td>
                   <td className={td}>
                     <div className="flex items-center gap-3">
                       {foto
@@ -152,20 +152,20 @@ export default function InventarioPage({ onIrA }) {
                       </div>
                     </div>
                   </td>
-                  <td className={td}>{objeto.categoria.nombre}</td>
-                  <td className={`${td} whitespace-nowrap`}>{fechaParaMostrar(objeto.registrado_en)}</td>
-                  <td className={td}>
+                  <td className={tdCorta} data-etiqueta="Categoría">{objeto.categoria.nombre}</td>
+                  <td className={`${tdCorta} whitespace-nowrap`} data-etiqueta="Ingreso">{fechaParaMostrar(objeto.registrado_en)}</td>
+                  <td className={`${tdCorta} max-sm:col-start-2 max-sm:row-start-1 max-sm:text-right`}>
                     <span className={datosEstado.clase}>{datosEstado.texto}</span>
                     {!objeto.publicado && <small className={nota}>No publicado</small>}
                   </td>
                   <td className={tdDerecha}>
-                    <button type="button" className={botonSecundario} onClick={() => imprimirEtiqueta(objeto)}>
+                    <button type="button" className={botonFila} onClick={() => imprimirEtiqueta(objeto)}>
                       Etiqueta
                     </button>{' '}
                     {objeto.estado === 'en_custodia' && (
                       <button
                         type="button"
-                        className={botonSecundario}
+                        className={botonFila}
                         onClick={() => onIrA('corregir', { numero: objeto.numero_en_punto })}
                       >
                         Corregir

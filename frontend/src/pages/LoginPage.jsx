@@ -118,7 +118,7 @@ export default function LoginPage({ onIngresar, onExterno }) {
             </span>
           </label>
 
-          <div className="flex flex-nowrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-2">
             <label className="w-auto whitespace-nowrap flex items-center gap-2 min-h-0 text-[14px] text-white">
               <input type="checkbox" checked={recordar} onChange={(e) => setRecordar(e.target.checked)} />
               Mantener sesión iniciada

@@ -3,7 +3,7 @@ import { obtenerTodosLosPuntos, listarEncargados, crearPunto, desactivarPunto } 
 import GestionEncargados from '../components/GestionEncargados.jsx';
 import { coincideEncargado } from '../utils/busqueda.js';
 import {
-    pagina, cabecera, textoCabecera, columnas, tarjetaTablaPrincipal, tarjetaLateral, tabla, th, thDerecha, fila, td, tdDerecha,
+    pagina, cabecera, textoCabecera, columnas, tarjetaTablaPrincipal, tarjetaLateral, tabla, cabezaTabla, cuerpoTabla, th, thDerecha, fila, td, tdCorta, tdDerecha,
     nota, notaAcciones, vacio, ayuda, avisoExito, pastillaGris, pastillaVerde, botonFila, botonPeligro, botonPeligroRelleno, pestana,
 } from '../styles/clases.js';
 import '../styles/tailwind.css';
@@ -152,7 +152,7 @@ export default function GestionPuntosPage(){
         <div className={columnas}>
           <section className={tarjetaTablaPrincipal} aria-label="Puntos registrados">
             <table className={tabla}>
-              <thead>
+              <thead className={cabezaTabla}>
                 <tr>
                   <th className={th}>Punto</th>
                   <th className={th}>Encargados</th>
@@ -161,7 +161,7 @@ export default function GestionPuntosPage(){
                   <th className={thDerecha}>Acciones</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className={cuerpoTabla}>
                 {puntosVisibles.map((punto) => {
                   const enCustodia = punto._count.objetos;
                   return (
@@ -180,13 +180,13 @@ export default function GestionPuntosPage(){
                           </a>
                         )}
                       </td>
-                      <td className={td}>
+                      <td className={tdCorta} data-etiqueta="Encargados">
                         {punto.encargados.length > 0
                           ? punto.encargados.map((e) => <div key={e.id_usuario}>{e.nombres} {e.apellidos}</div>)
                           : <span className="text-[14px] text-(--text)">Sin encargado</span>}
                       </td>
-                      <td className={td}>{enCustodia}</td>
-                      <td className={td}>
+                      <td className={tdCorta} data-etiqueta="En custodia">{enCustodia}</td>
+                      <td className={td} data-etiqueta="Estado">
                         {punto.habilitado
                           ? <span className={pastillaVerde}>Habilitado</span>
                           : <span className={pastillaGris}>Desactivado</span>}

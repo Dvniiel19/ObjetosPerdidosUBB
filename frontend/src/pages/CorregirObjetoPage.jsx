@@ -3,7 +3,7 @@ import Icono from '../components/Icono.jsx';
 import { obtenerObjetoParaEditar, obtenerObjetoPorNumero, guardarObjetoEditado, listarCategoria } from '../services/objetoService.js';
 import { buscarObjetos } from '../services/catalogoService.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
-import { pagina, cabecera, textoCabecera, columnas, tarjeta, tarjetaPrincipal, tarjetaLateral, ayuda, avisoExito, botonSecundario } from '../styles/clases.js';
+import { pagina, cabecera, textoCabecera, columnas, tarjeta, tarjetaPrincipal, tarjetaLateral, ayuda, avisoExito, botonSecundario, botonFila } from '../styles/clases.js';
 import '../styles/tailwind.css';
 import '../styles/gestion.css'; // no la usa esta pantalla, pero si otras de la app
 
@@ -309,11 +309,11 @@ export default function CorregirObjetoPage({ parametros }) {
               </label>
             </fieldset>
 
-            <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-(--border)">
-              <button type="button" className={botonSecundario} disabled={cargando} onClick={cerrar}>
+            <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-(--border) max-sm:flex-col-reverse">
+              <button type="button" className={`${botonFila} max-sm:justify-center`} disabled={cargando} onClick={cerrar}>
                 Elegir otro objeto
               </button>
-              <button type="button" className={botonSecundario} disabled={cargando} onClick={descartar}>
+              <button type="button" className={`${botonFila} max-sm:justify-center`} disabled={cargando} onClick={descartar}>
                 Descartar
               </button>
               <button type="submit" disabled={cargando}>
