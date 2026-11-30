@@ -25,6 +25,7 @@ export default function DestruccionPage({ usuario, irA }) {
   const [mensaje, setMensaje] = useState('');
   // Acta que se está imprimiendo (o guardando como PDF) en este momento
   const [actaImprimir, setActaImprimir] = useState(null);
+  const [categoriaFiltro, setCategoriaFiltro] = useState('todas');
 
   useEffect(() => {
     cargarDatos()
@@ -51,6 +52,17 @@ export default function DestruccionPage({ usuario, irA }) {
       window.removeEventListener('afterprint', alTerminar);
     };
   }, [actaImprimir]);
+
+  // Sacamos las categorías únicas de los candidatos para armar el filtro
+  const categoriasDisponibles = candidatos
+    ? ['todas', ...new Set(candidatos.map((c) => c.categoria).filter(Boolean))]
+    : ['todas'];
+
+  // Filtramos la lista de candidatos según la categoría seleccionada
+  const candidatosFiltrados = candidatos?.filter((candidato) => {
+    if (categoriaFiltro === 'todas') return true;
+    return candidato.categoria === categoriaFiltro;
+  });
 
   function elegir(candidato) {
     setElegido(candidato);
@@ -102,11 +114,35 @@ export default function DestruccionPage({ usuario, irA }) {
 
       <div className="dos-columnas">
         <div className="principal">
-          <h2>Candidatos a baja</h2>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginTop: '24px', marginBottom: '8px' }}>
+            <h2 style={{ margin: 0 }}>Candidatos a baja</h2>
+            {candidatos?.length > 0 && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <label htmlFor="filtro-categoria" style={{ fontSize: '14px', fontWeight: 'bold' }}>
+                  Filtrar por categoría:
+                </label>
+                <select
+                  id="filtro-categoria"
+                  value={categoriaFiltro}
+                  onChange={(e) => setCategoriaFiltro(e.target.value)}
+                  style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border)' }}
+                >
+                  {categoriasDisponibles.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat === 'todas' ? 'Todas las categorías' : cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
           <section className="tarjeta sin-relleno">
             {!candidatos && !error && <p className="vacio" role="status">Cargando candidatos…</p>}
             {candidatos?.length === 0 && <p className="vacio">No hay objetos no reclamados en este momento.</p>}
-            {candidatos?.length > 0 && (
+            {candidatos?.length > 0 && candidatosFiltrados?.length === 0 && (
+              <p className="vacio">No hay objetos no reclamados en la categoría «{categoriaFiltro}».</p>
+            )}
+            {candidatosFiltrados?.length > 0 && (
               <table className="tabla-min">
                 <thead>
                   <tr>
@@ -118,7 +154,7 @@ export default function DestruccionPage({ usuario, irA }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {candidatos.map((candidato) => (
+                  {candidatosFiltrados.map((candidato) => (
                     <tr key={candidato.id_objeto}>
                       <td>
                         <span className="numero">#{candidato.id_objeto}</span> · {candidato.descripcion}
@@ -192,16 +228,32 @@ export default function DestruccionPage({ usuario, irA }) {
                       </td>
                       <td>{fechaParaMostrar(acta.ejecutada_en)}</td>
                       <td>{acta.firmante.nombres} {acta.firmante.apellidos}</td>
-                      <td className="celda-acciones">
+                      <td className="celda-acciones" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                         <button type="button" className="boton-secundario" onClick={() => setActaImprimir(acta)}>
                           <Icono nombre="documento" />
                           Descargar acta
                         </button>
-                        {acta.archivo_url && (
-                          <>
-                            <br />
-                            <a href={acta.archivo_url} target="_blank" rel="noreferrer">Copia firmada</a>
-                          </>
+                        {acta.archivo_url ? (
+                          <a
+                            href={acta.archivo_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="boton-secundario"
+                            style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                          >
+                            <Icono nombre="buscar" />
+                            Visualizar archivo
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            className="boton-secundario"
+                            onClick={() => setActaImprimir(acta)}
+                            title="Ver vista previa del acta"
+                          >
+                            <Icono nombre="info" />
+                            Visualizar archivo
+                          </button>
                         )}
                       </td>
                     </tr>
