@@ -156,7 +156,7 @@ export async function registrarDestruccionObjeto(idObjeto, idAdministrador, arch
       }
 
       // 2. Acta con fecha y responsable
-      const numeroActa = `ACTA-${Date.now()}-${idObjeto}`;
+      const numeroActa = `ACTA-${idObjeto}`;
       const acta = await tx.actaDestruccion.create({
         data: {
           numero_acta: numeroActa,

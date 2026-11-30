@@ -71,17 +71,12 @@ export default function ActaDestruccion({ acta }) {
       </section>
 
       <section>
-        <h2>4. Firmas</h2>
-        <div className="acta-firmas">
+        <h2>4. Firma de conformidad</h2>
+        <div className="acta-firmas" style={{ gridTemplateColumns: '1fr', maxWidth: '320px', margin: '42pt auto 0' }}>
           <div>
             <span className="acta-linea" />
             <p>{responsable}</p>
-            <p>Responsable</p>
-          </div>
-          <div>
-            <span className="acta-linea" />
-            <p>Nombre:</p>
-            <p>Testigo</p>
+            <p>Administrador del sistema</p>
           </div>
         </div>
       </section>
