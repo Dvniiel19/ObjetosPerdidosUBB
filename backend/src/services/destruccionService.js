@@ -156,7 +156,7 @@ export async function registrarDestruccionObjeto(idObjeto, idAdministrador, arch
       }
 
       // 2. Acta con fecha y responsable
-      const numeroActa = `ACTA-${Date.now()}-${idObjeto}`;
+      const numeroActa = `ACTA-${idObjeto}`;
       const acta = await tx.actaDestruccion.create({
         data: {
           numero_acta: numeroActa,
@@ -202,6 +202,57 @@ export async function registrarDestruccionObjeto(idObjeto, idAdministrador, arch
     }
     throw error;
   }
+}
+
+// Actualiza el enlace de la firma electronica o respaldo de un acta existente
+export async function actualizarFirmaActa(idActa, archivoUrl, idAdministrador) {
+  const acta = await prisma.actaDestruccion.findUnique({
+    where: { id_acta: Number(idActa) },
+  });
+
+  if (!acta) {
+    throw errorConCodigo('El acta especificada no existe', 404);
+  }
+
+  const actaActualizada = await prisma.actaDestruccion.update({
+    where: { id_acta: Number(idActa) },
+    data: { archivo_url: archivoUrl || null },
+    include: {
+      firmante: {
+        select: {
+          id_usuario: true,
+          nombres: true,
+          apellidos: true,
+          correo_institucional: true,
+        },
+      },
+      objetos: {
+        select: {
+          id_objeto: true,
+          numero_en_punto: true,
+          descripcion: true,
+          lugar_hallazgo: true,
+          hallado_en: true,
+          registrado_en: true,
+          alerta_enviada_en: true,
+          categoria: { select: { nombre: true } },
+          punto: { select: { nombre: true, codigo: true } },
+        },
+      },
+    },
+  });
+
+  await prisma.bitacora.create({
+    data: {
+      id_usuario: idAdministrador,
+      accion: 'adjuntar_firma_acta',
+      recurso: `ACTA:${idActa}`,
+      resultado: 'permitido',
+      motivo: `Firma electrónica actualizada para el acta ${acta.numero_acta}`,
+    },
+  });
+
+  return actaActualizada;
 }
 
 // GET /api/destrucciones: actas registradas, de la mas nueva a la mas antigua

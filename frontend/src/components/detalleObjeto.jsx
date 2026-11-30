@@ -1,4 +1,5 @@
 import Icono from './Icono.jsx';
+import MapaPuntos from './MapaPuntos.jsx';
 import { urlArchivo } from '../services/api.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
 
@@ -11,7 +12,10 @@ function horaParaMostrar(valor) {
 // No existe un reclamo en línea: solo se muestran las instrucciones de retiro presencial.
 export default function DetalleObjeto({ objeto, onVolver }) {
   const metodos = objeto.categoria?.metodos_verificacion ?? [];
+  // Codigo de la etiqueta (BIB-12): es lo que el encargado busca al registrar la entrega
+  const codigo = objeto.punto?.codigo && objeto.numero_en_punto ? `${objeto.punto.codigo}-${objeto.numero_en_punto}` : '';
   const fotos = objeto.fotografias ?? [];
+  const punto = objeto.punto?.latitud != null && objeto.punto?.longitud != null ? objeto.punto : null;
 
   return (
     <>
@@ -42,11 +46,15 @@ export default function DetalleObjeto({ objeto, onVolver }) {
               ))}
             </div>
           ) : (
-            <div className="objeto-foto" style={{ aspectRatio: '16 / 5' }}>Este objeto no tiene fotografías</div>
+            <div className="objeto-foto" style={{ aspectRatio: '16 / 5' }}>
+              {objeto.fotos_privadas
+                ? 'Por privacidad, las fotos de documentos no se publican. Podrás verlo en el punto de acopio.'
+                : 'Este objeto no tiene fotografías'}
+            </div>
           )}
 
           <div>
-            <small>Objeto #{objeto.id_objeto} · {objeto.categoria?.nombre}</small>
+            <small>{codigo ? `Código ${codigo}` : `Objeto #${objeto.id_objeto}`} · {objeto.categoria?.nombre}</small>
             <h1>{objeto.descripcion}</h1>
           </div>
 
@@ -91,9 +99,24 @@ export default function DetalleObjeto({ objeto, onVolver }) {
             </li>
             <li>
               Ve a <strong>{objeto.punto?.nombre ?? 'el punto de acopio'}</strong>
-              {objeto.punto?.ubicacion && ` (${objeto.punto.ubicacion})`}.
+              {objeto.punto?.ubicacion && ` (${objeto.punto.ubicacion})`}
+              {codigo ? <> y muestra el código <strong className="codigo-objeto">{codigo}</strong>.</> : '.'}
             </li>
           </ol>
+          {punto && (
+            <div className="retiro-mapa">
+              <MapaPuntos puntos={[punto]} elegido={punto} compacto />
+              <a
+                className="boton-como-llegar"
+                href={`https://www.google.com/maps/dir/?api=1&destination=${punto.latitud},${punto.longitud}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icono nombre="lugar" />
+                Cómo llegar a {punto.nombre}
+              </a>
+            </div>
+          )}
           <div className="aviso alerta" role="note">
             <Icono nombre="info" />
             <span>La entrega final queda a criterio del personal a cargo del punto de acopio.</span>

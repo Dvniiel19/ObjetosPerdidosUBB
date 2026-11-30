@@ -24,6 +24,9 @@ export const listarReclamosDisponiblesService = async (usuario) => {
       objeto: {
         select: {
           descripcion: true,
+          numero_en_punto: true,
+          punto: { select: { codigo: true } },
+          categoria: { select: { nombre: true, metodos_verificacion: true } },
         },
       },
     },

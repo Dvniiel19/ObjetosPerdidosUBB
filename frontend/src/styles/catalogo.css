@@ -66,7 +66,7 @@ main.catalogo {
 /* Campos en una fila: el texto ocupa más y el botón va al final */
 .buscador {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr) auto;
+  grid-template-columns: 2fr repeat(2, 1fr) auto;
   align-items: end;
   gap: 12px;
   margin: 20px 0 12px;
@@ -109,6 +109,11 @@ main.catalogo {
   font-size: 15px;
 }
 
+/* En pantalla grande las categorias son parte de la misma fila (ver celular mas abajo) */
+.chips-categorias {
+  display: contents;
+}
+
 /* Categoría elegida */
 .chips button[aria-pressed='true'] {
   border-color: var(--azul-institucional);
@@ -128,7 +133,7 @@ main.catalogo {
 
 /* Panel desplegable dentro del buscador */
 .avanzados {
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
@@ -249,9 +254,37 @@ main:has(.buscador) .objeto button:focus-visible {
   .avanzados {
     grid-template-columns: 1fr;
   }
+
+  /* Celular: las categorias se deslizan de lado en una sola fila */
+  .chips-categorias {
+    display: flex;
+    flex: 1 1 100%;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chips-categorias::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chips-categorias button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .chips .separado {
+    margin-left: 0;
+  }
 }
 
 /* ---------- Detalle de un objeto ---------- */
+
+.codigo-objeto {
+  white-space: nowrap;
+}
 
 /* Botón "Volver al catálogo": discreto, con borde, arriba de la pantalla */
 .boton-secundario {
@@ -317,6 +350,29 @@ main:has(.buscador) .objeto button:focus-visible {
   margin: 6px 0 0;
   padding-left: 18px;
   color: var(--text);
+}
+
+.retiro-mapa {
+  display: grid;
+  gap: 10px;
+}
+
+.boton-como-llegar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--azul-institucional);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton-como-llegar:hover {
+  background: #003a7a;
+  color: #ffffff;
 }
 
 .retiro .aviso {

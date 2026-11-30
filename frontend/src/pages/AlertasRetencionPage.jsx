@@ -67,11 +67,11 @@ export default function AlertasRetencionPage({ usuario, irA }) {
                     <td>
                       <span className="numero">#{alerta.id_objeto}</span> · {alerta.descripcion}
                     </td>
-                    <td>{alerta.categoria}</td>
-                    {esAdmin && <td>{alerta.punto_acopio}</td>}
-                    <td>{fechaParaMostrar(alerta.registrado_en)}</td>
-                    <td className="celda-principal">{fechaParaMostrar(alerta.vence_el)}</td>
-                    <td>
+                    <td className="corta" data-etiqueta="Categoría">{alerta.categoria}</td>
+                    {esAdmin && <td className="corta" data-etiqueta="Punto">{alerta.punto_acopio}</td>}
+                    <td className="corta" data-etiqueta="Registrado">{fechaParaMostrar(alerta.registrado_en)}</td>
+                    <td className="celda-principal corta" data-etiqueta="Pasa a no reclamado">{fechaParaMostrar(alerta.vence_el)}</td>
+                    <td className="corta" data-etiqueta="Quedan">
                       <span className={`pastilla ${alerta.dias_restantes <= 7 ? 'rojo' : 'ambar'}`}>
                         {alerta.dias_restantes === 1 ? '1 día' : `${alerta.dias_restantes} días`}
                       </span>

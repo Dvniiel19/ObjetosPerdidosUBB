@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo.jsx';
 import { listarPuntos } from '../services/catalogoService.js';
 import '../styles/encabezado.css';
@@ -10,6 +10,7 @@ import '../styles/encabezado.css';
 // - onSalir(): cierra la sesión
 export default function Encabezado({ usuario, vistas, vistaActual, onCambiarVista, onSalir }) {
   const [nombrePunto, setNombrePunto] = useState('');
+  const menu = useRef(null);
 
   // El token solo trae el número del punto; el nombre se busca en la lista de puntos
   const idPunto = usuario.id_punto;
@@ -20,6 +21,15 @@ export default function Encabezado({ usuario, vistas, vistaActual, onCambiarVist
       .catch(() => setNombrePunto(''));
   }, [idPunto]);
 
+  // En el celular el menu se desliza de lado: se centra la pestana abierta
+  useEffect(() => {
+    const nav = menu.current;
+    const activa = nav?.querySelector('[aria-current="page"]');
+    if (activa && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = activa.offsetLeft - (nav.clientWidth - activa.offsetWidth) / 2;
+    }
+  }, [vistaActual]);
+
   return (
     <header className="encabezado">
       <div className="encabezado-marca">
@@ -27,8 +37,8 @@ export default function Encabezado({ usuario, vistas, vistaActual, onCambiarVist
         <span>Objetos Perdidos UBB</span>
       </div>
 
-      <nav className="encabezado-menu" aria-label="Principal">
-        {vistas.map((vista) => (
+      <nav className="encabezado-menu" aria-label="Principal" ref={menu}>
+        {vistas.length > 1 && vistas.map((vista) => (
           <button
             key={vista.id}
             type="button"
@@ -42,8 +52,8 @@ export default function Encabezado({ usuario, vistas, vistaActual, onCambiarVist
       </nav>
 
       <div className="encabezado-sesion">
-        <span className={`encabezado-rol ${usuario.rol}`}>{usuario.rol}</span>
-        <span>
+        {usuario.rol !== 'usuario' && <span className={`encabezado-rol ${usuario.rol}`}>{usuario.rol}</span>}
+        <span className="encabezado-nombre">
           {usuario.nombres} {usuario.apellidos}
           {idPunto && ` · ${nombrePunto || `Punto ${idPunto}`}`}
         </span>
