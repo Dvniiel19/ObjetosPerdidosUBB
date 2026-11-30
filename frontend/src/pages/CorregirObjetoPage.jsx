@@ -3,7 +3,7 @@ import Icono from '../components/Icono.jsx';
 import { obtenerObjetoParaEditar, obtenerObjetoPorNumero, guardarObjetoEditado, listarCategoria } from '../services/objetoService.js';
 import { buscarObjetos } from '../services/catalogoService.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
-import { cabecera, textoCabecera, columnas, tarjeta, tarjetaPrincipal, tarjetaLateral, ayuda, avisoExito, botonSecundario } from '../styles/clases.js';
+import { pagina, cabecera, textoCabecera, columnas, tarjeta, tarjetaPrincipal, tarjetaLateral, ayuda, avisoExito, botonSecundario } from '../styles/clases.js';
 import '../styles/tailwind.css';
 import '../styles/gestion.css'; // no la usa esta pantalla, pero si otras de la app
 
@@ -173,7 +173,7 @@ export default function CorregirObjetoPage({ parametros }) {
   }
 
   return (
-    <main className={objeto ? 'max-w-[1160px]' : undefined}>
+    <main className={pagina}>
       <div className={cabecera}>
         <div>
           <h1 className="mb-2">Corregir objeto</h1>
@@ -200,7 +200,7 @@ export default function CorregirObjetoPage({ parametros }) {
       {mensaje && <p className={avisoExito} role="status">{mensaje}</p>}
 
       {!objeto && (
-        <section className={tarjeta}>
+        <section className={`${tarjeta} max-w-[820px]`}>
           <h2 className="m-0">¿No sabes el número?</h2>
           <form onSubmit={buscarPorTexto}>
             <div className={filaCampos}>

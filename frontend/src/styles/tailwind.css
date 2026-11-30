@@ -9,6 +9,7 @@
 @source "../components/MarcoAcceso.jsx";
 @source "../components/MapaPuntos.jsx";
 @source "../components/GestionEncargados.jsx";
+@source "../components/Paginacion.jsx";
 @source "../pages/LoginPage.jsx";
 @source "../pages/AccesoExternoPage.jsx";
 @source "../pages/GestionPuntosPage.jsx";
@@ -17,4 +18,11 @@
 
 @theme {
   --spacing: 4px;
+}
+
+
+#root:has(> main.pantalla-completa) {
+  width: 100%;
+  max-width: none;
+  border-inline: 0;
 }

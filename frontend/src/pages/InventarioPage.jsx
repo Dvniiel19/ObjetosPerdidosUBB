@@ -4,7 +4,7 @@ import { listarInventario } from '../services/inventarioService.js';
 import { urlArchivo } from '../services/api.js';
 import { fechaParaMostrar } from '../utils/fechaUtils.js';
 import {
-  cabecera, textoCabecera, tarjetaTabla, tabla, th, fila, td, tdDerecha, nota, vacio, botonSecundario,
+  pagina, cabecera, textoCabecera, tarjetaTabla, tabla, th, thDerecha, fila, td, tdDerecha, nota, vacio, botonSecundario,
   pastillaVerde, pastillaAmbar, pastillaAzul, pastillaRoja,
 } from '../styles/clases.js';
 import '../styles/tailwind.css';
@@ -87,7 +87,7 @@ export default function InventarioPage({ onIrA }) {
   const nombrePunto = objetos[0]?.punto.nombre;
 
   return (
-    <main className="max-w-[1160px]">
+    <main className={pagina}>
       <div className={cabecera}>
         <div>
           <h1 className="mb-2">Inventario{nombrePunto ? ` · ${nombrePunto}` : ''}</h1>
@@ -126,12 +126,12 @@ export default function InventarioPage({ onIrA }) {
         <table className={tabla}>
           <thead>
             <tr>
-              <th className={th}>N°</th>
+              <th className={th}>N°Etiqueta</th>
               <th className={th}>Objeto</th>
               <th className={th}>Categoría</th>
               <th className={th}>Ingreso</th>
               <th className={th}>Estado</th>
-              <th className={th}>Acciones</th>
+              <th className={thDerecha}>Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -153,7 +153,7 @@ export default function InventarioPage({ onIrA }) {
                     </div>
                   </td>
                   <td className={td}>{objeto.categoria.nombre}</td>
-                  <td className={td}>{fechaParaMostrar(objeto.registrado_en)}</td>
+                  <td className={`${td} whitespace-nowrap`}>{fechaParaMostrar(objeto.registrado_en)}</td>
                   <td className={td}>
                     <span className={datosEstado.clase}>{datosEstado.texto}</span>
                     {!objeto.publicado && <small className={nota}>No publicado</small>}
