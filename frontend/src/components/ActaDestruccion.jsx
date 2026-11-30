@@ -72,16 +72,11 @@ export default function ActaDestruccion({ acta }) {
 
       <section>
         <h2>4. Firma de conformidad</h2>
-        <div className="acta-firmas" style={{ gridTemplateColumns: '1fr', maxWidth: '340px', margin: '42pt auto 0' }}>
+        <div className="acta-firmas" style={{ gridTemplateColumns: '1fr', maxWidth: '320px', margin: '42pt auto 0' }}>
           <div>
             <span className="acta-linea" />
             <p>{responsable}</p>
             <p>Administrador del sistema</p>
-            {acta.archivo_url && (
-              <p style={{ marginTop: '8pt', color: '#2f855a', fontSize: '9pt', fontWeight: 'bold' }}>
-                ✓ Firma electrónica registrada
-              </p>
-            )}
           </div>
         </div>
       </section>
